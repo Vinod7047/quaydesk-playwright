@@ -1,5 +1,9 @@
 # Quaydesk: a Playwright test framework with an app to test
 
+[![Tests](https://github.com/Vinod7047/quaydesk-playwright/actions/workflows/tests.yml/badge.svg)](https://github.com/Vinod7047/quaydesk-playwright/actions/workflows/tests.yml)
+
+**[Live demo](https://quaydesk-playwright.vercel.app)** · **[Latest test report](https://vinod7047.github.io/quaydesk-playwright/)**
+
 Quaydesk is the pass office of Port Aldermoor, a port that does not exist. Employers, agents and individuals apply for, renew, hold and cancel the passes people need to work there. Port officers review the applications.
 
 This is my personal project for learning and practising Playwright with TypeScript. It draws on my background in testing multi-step enterprise workflows. The app, its rules, its names and its data are all invented.
@@ -53,7 +57,7 @@ Playwright starts the app by itself. To click around, run `npm start` and open h
 | SQL checks on saved data | `tests/api/lifecycle.spec.ts` |
 | Smoke and full regression runs | `@smoke` tag, `npm test` |
 | Cross-browser and mobile-size testing | `playwright.config.ts` |
-| Pipelines in Jenkins and GitHub Actions | `Jenkinsfile`, `.github/workflows/tests.yml` |
+| Pipelines in Jenkins and GitHub Actions | `Jenkinsfile`, `.github/workflows` |
 
 ## How it is organised
 
@@ -93,13 +97,13 @@ npx newman run postman/quaydesk.postman_collection.json
 
 The app deploys to Vercel with no build step. Its database lives in memory there, so data goes back to the starting set whenever Vercel restarts the app, and it can differ if Vercel runs more than one copy. That is fine for a demo and keeps it free. A real service would use a hosted database.
 
-To check a deployed copy:
+After each deployment, a GitHub Actions job runs `tests/live` against the public site. To run those checks yourself:
 
 ```bash
 # macOS and Linux
-LIVE_URL=https://your-app.vercel.app npm run test:live
+LIVE_URL=https://quaydesk-playwright.vercel.app npm run test:live
 # Windows PowerShell
-$env:LIVE_URL="https://your-app.vercel.app"; npm run test:live
+$env:LIVE_URL="https://quaydesk-playwright.vercel.app"; npm run test:live
 ```
 
 ## Not covered

@@ -1,0 +1,29 @@
+name: Live demo
+
+# Vercel tells GitHub when a deployment is ready. This then checks the public site.
+on:
+  deployment_status:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/live-demo.yml', 'tests/live/**', 'playwright.live.config.ts']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' && startsWith(github.event.deployment_status.environment, 'Production'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:live
+        env:
+          LIVE_URL: https://quaydesk-playwright.vercel.app
