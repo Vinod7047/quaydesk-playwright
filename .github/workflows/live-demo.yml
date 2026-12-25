@@ -1,12 +1,9 @@
 name: Live demo
 
-# Vercel tells GitHub when a deployment is ready. This then checks the public site.
+# Vercel marks the commit as successful when its deployment is ready. This then checks the public site.
 on:
-  deployment_status:
+  status:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/live-demo.yml', 'tests/live/**', 'playwright.live.config.ts']
 
 permissions:
   contents: read
@@ -14,8 +11,8 @@ permissions:
 jobs:
   check:
     if: >-
-      github.event_name != 'deployment_status' ||
-      (github.event.deployment_status.state == 'success' && startsWith(github.event.deployment_status.environment, 'Production'))
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.context == 'Vercel' && github.event.state == 'success' && github.event.branches[0].name == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
