@@ -20,7 +20,7 @@ export class PassPage {
   }
 
   async hold(reason: string) {
-    await this.page.getByLabel('Reason').fill(reason);
+    await this.page.getByRole('textbox', { name: 'Reason' }).fill(reason);
     await this.page.getByRole('button', { name: 'Place on hold' }).click();
   }
 
@@ -40,7 +40,8 @@ export class PassPage {
 
   async cancel(reason: string) {
     await this.cancelLink.click();
-    await this.page.getByLabel('Reason').selectOption(reason);
+    // The previous page also has a "Reason" text box, so ask for the drop-down list by its role.
+    await this.page.getByRole('combobox', { name: 'Reason' }).selectOption(reason);
     await this.page.getByRole('button', { name: 'Submit cancellation' }).click();
   }
 }
