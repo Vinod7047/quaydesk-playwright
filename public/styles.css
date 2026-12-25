@@ -5,7 +5,8 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); color: var(--text);
-  font: 1rem/1.5 "Gill Sans", "Gill Sans Nova", Candara, "Trebuchet MS", sans-serif; }
+  font: 1rem/1.5 "Gill Sans", "Gill Sans Nova", Candara, "Trebuchet MS", sans-serif;
+  font-variant-numeric: lining-nums; }
 h1, h2 { color: var(--ink); line-height: 1.15; margin: 0 0 .75rem; text-wrap: balance; }
 h1 { font-size: 2rem; } h2 { font-size: 1.25rem; }
 p { margin: 0 0 1rem; max-width: 65ch; }
@@ -56,7 +57,7 @@ input[type=checkbox] { width: 1.1rem; height: 1.1rem; margin: 0; }
 .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin-bottom: 1.5rem; } .filters .field { margin: 0; flex: 1 1 12rem; }
 .empty { padding: 2.5rem 1rem; text-align: center; background: var(--card); border: 1px dashed var(--line); max-width: none; }
 .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
 th, td { text-align: left; padding: .7rem 1rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
 tbody tr:last-child > * { border-bottom: 0; } thead th { color: var(--muted); font-size: .9rem; }
 .fees { max-width: 32rem; margin: 1rem 0; } .fees caption { text-align: left; font-weight: 700; color: var(--ink); }
