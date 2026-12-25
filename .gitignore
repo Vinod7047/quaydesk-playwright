@@ -1,0 +1,9 @@
+node_modules/
+.tmp/
+.features-gen/
+test-results/
+playwright-report/
+blob-report/
+.env
+.env.*
+.vercel/

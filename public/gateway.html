@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo payment</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="gateway">
+  <form id="payment" novalidate>
+    <h2>Pay by card</h2>
+    <p class="hint">Demo cards only. <strong>4242 4242 4242 4242</strong> is accepted and <strong>4000 0000 0000 0002</strong> is declined.</p>
+    <div class="field">
+      <label for="card">Card number</label>
+      <input id="card" inputmode="numeric" autocomplete="off">
+    </div>
+    <p id="error" class="alert" role="alert" hidden></p>
+    <button id="pay">Pay</button>
+  </form>
+  <script type="module" src="/gateway.js"></script>
+</body>
+</html>

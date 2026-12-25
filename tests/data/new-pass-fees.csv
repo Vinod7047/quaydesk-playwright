@@ -1,0 +1,9 @@
+zone,months,urgent,total
+general,12,no,120
+general,12,yes,170
+general,24,no,220
+general,24,yes,270
+restricted,12,no,200
+restricted,12,yes,250
+restricted,24,no,300
+restricted,24,yes,350

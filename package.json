@@ -1,0 +1,38 @@
+{
+  "name": "quaydesk-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small permit-workflow web app and the Playwright test framework that covers it.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "bddgen && playwright test --project=api --project=chromium --project=mobile --project=bdd",
+    "test:smoke": "playwright test --project=api --project=chromium --grep @smoke",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=chromium",
+    "test:bdd": "bddgen && playwright test --project=bdd",
+    "test:all-browsers": "bddgen && playwright test",
+    "test:live": "playwright test --config=playwright.live.config.ts",
+    "report": "playwright show-report",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "playwright-bdd": "^10.0.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0"
+  }
+}
